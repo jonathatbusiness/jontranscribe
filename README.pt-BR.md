@@ -43,7 +43,7 @@ npm ci
 npm run dev
 ```
 
-Gere os arquivos da aplicação com `npm run build:app`. O comando de empacotamento Windows é `npm run package:win`; ele executa verificações de distribuição e cria os artefatos de release. Consulte `AGENTS.md` e `RELEASE.md` antes de empacotar. Não execute o empacotamento sem as dependências preparadas e os recursos locais necessários.
+Gere os arquivos da aplicação com `npm run build:app`. O comando de empacotamento Windows é `npm run package:win`; ele executa verificações de distribuição e cria os artefatos de release. Consulte `RELEASE.md` antes de empacotar. Não execute o empacotamento sem as dependências preparadas e os recursos locais necessários.
 
 ## Limitações
 

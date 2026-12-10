@@ -43,7 +43,7 @@ npm ci
 npm run dev
 ```
 
-Build the application assets with `npm run build:app`. The Windows packaging command is `npm run package:win`; it runs the distribution checks and creates release artifacts. Follow repository `AGENTS.md` and `RELEASE.md` before packaging. Do not run packaging without the prepared dependencies and required local resources.
+Build the application assets with `npm run build:app`. The Windows packaging command is `npm run package:win`; it runs the distribution checks and creates release artifacts. Read `RELEASE.md` before packaging. Do not run packaging without the prepared dependencies and required local resources.
 
 ## Limitations
 

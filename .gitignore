@@ -55,3 +55,7 @@ InstallationLog.txt
 **pycache**/
 .venv/
 venv/
+
+# Internal development documentation
+/AGENTS.md
+/PHASE7_BACKEND.md

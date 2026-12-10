@@ -56,7 +56,6 @@
         ".local/whisper-cpp/bin/vulkan/LICENSE-whisper-ggml.txt"
       ],
       "requiredNotices": [
-        "PHASE7_BACKEND.md",
         "THIRD_PARTY_NOTICES.md"
       ],
       "requiredSources": [],
@@ -81,7 +80,7 @@
         ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Headers-MIT.txt"
       ],
       "requiredNotices": [
-        "PHASE7_BACKEND.md"
+        "THIRD_PARTY_NOTICES.md"
       ],
       "requiredSources": [],
       "requiredBuildMaterials": [],
@@ -101,7 +100,6 @@
       "linkage": "dynamic",
       "requiredLicenses": [],
       "requiredNotices": [
-        "PHASE7_BACKEND.md",
         "THIRD_PARTY_NOTICES.md"
       ],
       "requiredSources": [],
@@ -114,7 +112,6 @@
       "redistributionEvidence": {
         "toolset": "Visual Studio Community 2022 17.14.46; REDIST VC143 14.44.35112",
         "redistList": "https://learn.microsoft.com/visualstudio/releases/2022/redistribution#visual-c-runtime-files",
-        "redistDirectory": "H:/Program Files/Microsoft Visual Studio/2022/Community/VC/Redist/MSVC/14.44.35112/x64",
         "licenseContext": "Individual developer on a personal computer without corporate affiliation to JonTranscribe development",
         "hashesMatch": true,
         "files": [
@@ -216,7 +213,7 @@
       "requiredLicenses": [
         ".local/ffmpeg/LICENSE-winpthreads.txt"
       ],
-      "requiredNotices": [],
+      "requiredNotices": ["THIRD_PARTY_NOTICES.md"],
       "requiredSources": [],
       "requiredBuildMaterials": [
         ".local/third-party/build-configs/ffmpeg-custom-toolchain.txt"
