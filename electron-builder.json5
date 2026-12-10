@@ -1,0 +1,62 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.jontranscribe.app",
+  "asar": true,
+  "productName": "JonTranscribe",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist",
+    "dist-electron"
+  ],
+  "extraResources": [
+    { "from": ".local/whisper-cpp/bin/cpu", "to": "whisper-cpp/bin/cpu", "filter": ["**/*"] },
+    { "from": ".local/whisper-cpp/bin/vulkan", "to": "whisper-cpp/bin/vulkan", "filter": ["**/*"] },
+    { "from": ".local/whisper-cpp/tools/vulkaninfo", "to": "whisper-cpp/tools/vulkaninfo", "filter": ["**/*"] },
+    { "from": ".local/translation/bin", "to": "translation/bin", "filter": ["jontranslate.exe", "LICENSE-*.txt"] },
+    { "from": ".local/ffmpeg/bin", "to": "ffmpeg/bin", "filter": ["**/*"] },
+    { "from": ".local/ffmpeg/LICENSE.txt", "to": "ffmpeg/LICENSE.txt" },
+    { "from": ".local/ffmpeg/LICENSE-winpthreads.txt", "to": "ffmpeg/LICENSE-winpthreads.txt" },
+    { "from": "THIRD_PARTY_NOTICES.md", "to": "licenses/THIRD_PARTY_NOTICES.md" }
+  ],
+  "mac": {
+    "target": [
+      "dmg"
+    ],
+    "artifactName": "${productName}-Mac-${version}-Installer.${ext}"
+  },
+  "win": {
+    "icon": "build/icon.ico",
+    "executableName": "JonTranscribe",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "JonTranscribe-${version}-Windows-x64-Setup.${ext}"
+  },
+  "nsis": {
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "JonTranscribe",
+    "deleteAppDataOnUninstall": false,
+    "installerLanguages": ["pt_BR"],
+    "language": "1046"
+  },
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "artifactName": "${productName}-Linux-${version}.${ext}"
+  }
+}

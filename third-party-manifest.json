@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "application": {
+    "name": "JonTranscribe",
+    "versionSource": "package.json"
+  },
+  "integrityProvenance": "Integrity hashes under integrity are locally calculated for change detection. Only the FFmpeg distribution archive hash in binaryOrigin is recorded as supplier-published; local hashes do not establish authenticity.",
+  "components": [
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg / FFprobe",
+      "version": "9.1",
+      "revision": "f808c539ae0d367d5f5a484d06741108ae4ab51f",
+      "license": "LGPL-2.1-or-later",
+      "binaryOrigin": "Custom upstream FFmpeg build; GCC MinGW-w64 16.2.0, MSYS2 20261209",
+      "sourceOrigin": "https://github.com/FFmpeg/FFmpeg/tree/f808c539ae0d367d5f5a484d06741108ae4ab51f; local checkout .local/third-party/sources/ffmpeg",
+      "redistribution": "ffmpeg.exe, ffprobe.exe and shared DLLs",
+      "linkage": "FFmpeg shared DLLs; MinGW-w64 winpthreads runtime DLL",
+      "requiredLicenses": [
+        ".local/ffmpeg/LICENSE.txt",
+        ".local/ffmpeg/LICENSE-winpthreads.txt"
+      ],
+      "requiredNotices": [
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "requiredSources": [
+        ".local/third-party/sources/ffmpeg"
+      ],
+      "requiredBuildMaterials": [
+        ".local/third-party/build-configs/ffmpeg-custom-buildconf.txt",
+        ".local/third-party/build-configs/ffmpeg-custom-toolchain.txt",
+        "scripts/build-ffmpeg.ps1"
+      ],
+      "additionalObligations": [
+        "Provide the exact source revision and build configuration with the binaries; users can replace the FFmpeg executables and shared DLLs in the application-local directory."
+      ],
+      "validationPending": [
+        "Homologação ponta a ponta de scripts/build-ffmpeg.ps1 em build isolado permanece pendente; não bloqueia os testes privados do aplicativo.",
+        "Quando houver alteração de configuração, a compilação deve usar diretório de build limpo para evitar artefatos e opções obsoletos."
+      ],
+      "status": "prepared",
+      "pending": []
+    },
+    {
+      "id": "whisper.cpp",
+      "name": "Whisper.cpp and GGML",
+      "version": "1.9.6",
+      "revision": "96ec4d9823e9d0211944172da35f9f29134af990",
+      "license": "MIT",
+      "binaryOrigin": "Existing CPU and Vulkan distributions",
+      "sourceOrigin": "https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990",
+      "redistribution": "executables and shared libraries",
+      "linkage": "shared libraries",
+      "requiredLicenses": [
+        ".local/whisper-cpp/bin/cpu/LICENSE-whisper-ggml.txt",
+        ".local/whisper-cpp/bin/vulkan/LICENSE-whisper-ggml.txt"
+      ],
+      "requiredNotices": [
+        "PHASE7_BACKEND.md",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "requiredSources": [],
+      "requiredBuildMaterials": [],
+      "additionalObligations": [],
+      "status": "prepared",
+      "pending": []
+    },
+    {
+      "id": "vulkan-tools",
+      "name": "Vulkan-Tools / vulkaninfo",
+      "version": "1.4.363.1",
+      "license": "Apache-2.0; Vulkan-Headers Apache-2.0 OR MIT",
+      "binaryOrigin": "LunarG Vulkan SDK 1.4.363.1 Windows x64; vulkaninfoSDK.exe version 1.4.363.1, SHA-256 unchanged",
+      "sourceOrigin": "https://github.com/KhronosGroup/Vulkan-Tools/tree/vulkan-sdk-1.4.363.0; https://github.com/KhronosGroup/Vulkan-Headers/tree/vulkan-sdk-1.4.363.0; installed SDK Vulkan headers report VK_HEADER_VERSION 363",
+      "redistribution": "vulkaninfoSDK.exe",
+      "linkage": "dynamic system Vulkan loader",
+      "requiredLicenses": [
+        ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Tools.txt",
+        ".local/whisper-cpp/tools/vulkaninfo/LICENSE-SDK.txt",
+        ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Headers-Apache-2.0.txt",
+        ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Headers-MIT.txt"
+      ],
+      "requiredNotices": [
+        "PHASE7_BACKEND.md"
+      ],
+      "requiredSources": [],
+      "requiredBuildMaterials": [],
+      "additionalObligations": [
+        "Preserve Vulkan-Tools, Vulkan-Headers and LunarG SDK license and copyright notices with the unchanged SDK executable."
+      ],
+      "status": "prepared",
+      "pending": []
+    },
+    {
+      "id": "msvc-openmp",
+      "name": "Microsoft Visual C++ / OpenMP runtime",
+      "version": "14.44.35112",
+      "license": "Microsoft redistribution terms",
+      "binaryOrigin": "Visual Studio Community 2022 17.14.46 VC\\Redist\\MSVC\\14.44.35112\\x64; four DLL hashes match REDIST files",
+      "redistribution": "runtime DLLs",
+      "linkage": "dynamic",
+      "requiredLicenses": [],
+      "requiredNotices": [
+        "PHASE7_BACKEND.md",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "requiredSources": [],
+      "requiredBuildMaterials": [],
+      "additionalObligations": [
+        "Individual developer, personal computer, no corporate connection to this application. Visual Studio Community 2022 17.14.46 is installed and complete. The four unchanged DLLs match its x64 VC143 CRT/OpenMP REDIST files. Redistribution remains subject to the Visual Studio Community license terms and Microsoft's official 2022 Distributable List."
+      ],
+      "status": "prepared",
+      "pending": [],
+      "redistributionEvidence": {
+        "toolset": "Visual Studio Community 2022 17.14.46; REDIST VC143 14.44.35112",
+        "redistList": "https://learn.microsoft.com/visualstudio/releases/2022/redistribution#visual-c-runtime-files",
+        "redistDirectory": "H:/Program Files/Microsoft Visual Studio/2022/Community/VC/Redist/MSVC/14.44.35112/x64",
+        "licenseContext": "Individual developer on a personal computer without corporate affiliation to JonTranscribe development",
+        "hashesMatch": true,
+        "files": [
+          {
+            "name": "msvcp140.dll",
+            "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+            "subdirectory": "Microsoft.VC143.CRT"
+          },
+          {
+            "name": "vcruntime140.dll",
+            "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+            "subdirectory": "Microsoft.VC143.CRT"
+          },
+          {
+            "name": "vcruntime140_1.dll",
+            "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+            "subdirectory": "Microsoft.VC143.CRT"
+          },
+          {
+            "name": "vcomp140.dll",
+            "sha256": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+            "subdirectory": "Microsoft.VC143.OpenMP"
+          }
+        ]
+      }
+    },
+    {
+      "id": "electron-runtime",
+      "name": "Electron, Chromium and Node.js",
+      "version": "30.5.1",
+      "license": "MIT and bundled third-party licenses",
+      "binaryOrigin": "Electron package resolved by package-lock.json",
+      "redistribution": "Electron application runtime",
+      "linkage": "bundled",
+      "requiredLicenses": [
+        "node_modules/electron/dist/LICENSE",
+        "node_modules/electron/dist/LICENSES.chromium.html"
+      ],
+      "requiredNotices": [
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "requiredSources": [],
+      "requiredBuildMaterials": [],
+      "additionalObligations": [
+        "Electron Builder copia LICENSES.chromium.html e renomeia LICENSE para LICENSE.electron.txt no diretório do aplicativo."
+      ],
+      "status": "prepared",
+      "pending": []
+    },
+    {
+      "id": "local-translation-runtime",
+      "name": "CTranslate2, SentencePiece and CPU libraries",
+      "version": "CTranslate2 4.9.2; SentencePiece 0.2.1",
+      "revision": "CTranslate2 270f605ba80d3c4dc5a73e6a40351420b3deab25; SentencePiece 31646a467d2051eb904e0b45de3a73e91fe1c1e3",
+      "license": "MIT, Apache-2.0",
+      "binaryOrigin": "Native jontranslate.exe built with Visual Studio Community 2022 17.14.46 MSVC 14.44.35207 x64; static CRT and preexisting static CTranslate2/SentencePiece libraries; compiler and linker paths verified under Community",
+      "sourceOrigin": "https://github.com/OpenNMT/CTranslate2/tree/270f605ba80d3c4dc5a73e6a40351420b3deab25; https://github.com/google/sentencepiece/tree/31646a467d2051eb904e0b45de3a73e91fe1c1e3",
+      "redistribution": "translation/bin/jontranslate.exe and accompanying license texts",
+      "linkage": "static; executable imports KERNEL32.dll only",
+      "requiredLicenses": [
+        ".local/translation/bin/LICENSE-CTranslate2.txt",
+        ".local/translation/bin/LICENSE-SentencePiece.txt",
+        ".local/translation/bin/LICENSE-ruy.txt",
+        ".local/translation/bin/LICENSE-cpu_features.txt"
+      ],
+      "requiredNotices": ["THIRD_PARTY_NOTICES.md"],
+      "requiredSources": [],
+      "requiredBuildMaterials": [],
+      "additionalObligations": [],
+      "status": "prepared",
+      "pending": []
+    },
+    {
+      "id": "m2m100-translation-model",
+      "name": "M2M100 418M INT8 translation model",
+      "version": "418M INT8; pinned converted artifact",
+      "revision": "mydubber-org/m2m100-418M-ct2-int8@71ff251591f41fa743595db5577a144460d77296; source facebook/m2m100_418M@55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636",
+      "license": "MIT",
+      "binaryOrigin": "Downloaded on user request into application user data; not included in installer",
+      "sourceOrigin": "https://huggingface.co/mydubber-org/m2m100-418M-ct2-int8/tree/71ff251591f41fa743595db5577a144460d77296",
+      "redistribution": "Not redistributed in application package; runtime download includes the repository LICENSE",
+      "linkage": "CTranslate2 model data",
+      "requiredLicenses": [".local/translation/bin/LICENSE-M2M100.txt"],
+      "requiredNotices": ["THIRD_PARTY_NOTICES.md"],
+      "requiredSources": [],
+      "requiredBuildMaterials": [],
+      "additionalObligations": [],
+      "status": "prepared",
+      "pending": []
+    },
+    {
+      "id": "ffmpeg-runtime-winpthreads",
+      "name": "MinGW-w64 winpthreads runtime",
+      "version": "14.0.0.r777.g38da246f8-2",
+      "license": "MIT and BSD-3-Clause (Lockless Inc. derived portions)",
+      "binaryOrigin": "MSYS2 package mingw-w64-x86_64-winpthreads",
+      "redistribution": "libwinpthread-1.dll",
+      "linkage": "dynamic; required by avutil-61.dll",
+      "requiredLicenses": [
+        ".local/ffmpeg/LICENSE-winpthreads.txt"
+      ],
+      "requiredNotices": [],
+      "requiredSources": [],
+      "requiredBuildMaterials": [
+        ".local/third-party/build-configs/ffmpeg-custom-toolchain.txt"
+      ],
+      "additionalObligations": [],
+      "status": "prepared",
+      "pending": []
+    }
+  ],
+  "integrity": {
+    ".local/whisper-cpp/bin/cpu/ggml-base.dll": "a3ea769b4ba60e5bf1f1ca93af0be6e579b4076e5fb0a59bb5b5e87e2f223144",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-alderlake.dll": "b90a8cd61f697f4ba791774492d7c94004408876ebf2e7738ac184404920cdaf",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-cannonlake.dll": "dc677067c985f813b9446ce277797bba19ca2d78ce6e7ee1d3fc5e4918c057ce",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-cascadelake.dll": "58d107be0b3d894c9d61b8a8dfed26dc63ed0095f7905ce591b345a4abef501e",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-haswell.dll": "318a763c519e27f3110788e93882045dbf998ee6e20e8f29bb7bac41f08cae41",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-icelake.dll": "460279d23c79b03fa3388f4d121190a2c490426f45787ead3330061e67eeee3d",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-sandybridge.dll": "9ce7263044a380289ba0c7f7683430d072dd846ef93c1cc4423a3b19b1fb39e3",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-skylakex.dll": "bac555fbbfbcf52491bf212ce342f3bb1af1afed9e1acf28bfb296c309df1664",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-sse42.dll": "d7b4c2d38d09835e82fa872d667e84dfcbff533359d7dd1e1cd50c0cd44d17a3",
+    ".local/whisper-cpp/bin/cpu/ggml-cpu-x64.dll": "450a8d3616879f5f1ac9626cb48e769c74492df4280f840f4a747a704e73a885",
+    ".local/whisper-cpp/bin/cpu/ggml.dll": "196ac7a998409fe63691f215931c4d6b3efa1b439442c781b18b1201de3d1153",
+    ".local/whisper-cpp/bin/cpu/LICENSE-whisper-ggml.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+    ".local/whisper-cpp/bin/cpu/msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+    ".local/whisper-cpp/bin/cpu/vcomp140.dll": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+    ".local/whisper-cpp/bin/cpu/vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+    ".local/whisper-cpp/bin/cpu/vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+    ".local/whisper-cpp/bin/cpu/whisper-cli.exe": "3b11cd62ac3dd608f2956d0104f133c64eb66e712e3506951a461f5432f8e3bc",
+    ".local/whisper-cpp/bin/cpu/whisper.dll": "cb5b0df273ae7e9cf96223804168ea3334f3ae91d3e5b0bddf46faef1e0b141e",
+    ".local/whisper-cpp/bin/vulkan/ggml-base.dll": "c57e8f91d482de7397ceeaed836f40bd740cb15de273485d1674bb445873fbe2",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-alderlake.dll": "471c895c3dc94d1fe2b8a399403c4a9a267d70894cc21bc9723851b4db636d6d",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-cannonlake.dll": "474dc8cb660b44f6082e466ae938e29ec9b20281e6dfe9dfcf2e326d834c16d4",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-cascadelake.dll": "92a0c4fb1428c82611d2a45996050e977769822dfc9e1e6c110148dbbdd6bb5c",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-haswell.dll": "4bd1704d6763695002ba3c8c1653050cf74913a5f601383bb66d9a31982e5de4",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-icelake.dll": "fcabb93c107504f1dc04d05e4b2fd240c07c60492eebeafd5a30a8ac6a5bcacf",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-sandybridge.dll": "afbbb976bf74cbfae3f6fbb9197d43462a2487b93cae27bedb01542f9184334d",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-skylakex.dll": "aa1a6152a0f2a062b9c962f88cd6d824f1f521272b719a2558dbb68b7bfe551d",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-sse42.dll": "103150062f9d0151d16efae16f281c3d7f099091a5d47cb4842e3ab5869adedf",
+    ".local/whisper-cpp/bin/vulkan/ggml-cpu-x64.dll": "908639b7268d6aeaf12eae8959b16c43ef160dd372ecd67eaa973c02f7a0abd8",
+    ".local/whisper-cpp/bin/vulkan/ggml-vulkan.dll": "b66464585887570f172f92df47abbb77e2527a94367c280e47995884064544b2",
+    ".local/whisper-cpp/bin/vulkan/ggml.dll": "ed9ebcdea0270065b5eb513db3443c49e7ac06511b129b41bc0a91c9a3b080e0",
+    ".local/whisper-cpp/bin/vulkan/LICENSE-whisper-ggml.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+    ".local/whisper-cpp/bin/vulkan/msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+    ".local/whisper-cpp/bin/vulkan/vcomp140.dll": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+    ".local/whisper-cpp/bin/vulkan/vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+    ".local/whisper-cpp/bin/vulkan/vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+    ".local/whisper-cpp/bin/vulkan/whisper-cli.exe": "61e4d31249d7f76fbfe62b6e2ce28f21f26987ada42c5114904a982e2f0498ca",
+    ".local/whisper-cpp/bin/vulkan/whisper.dll": "12d3a3818eb0cc2ef95f36ce145ec38ee466ff7594dffeb57c9c3964185c49c4",
+    ".local/whisper-cpp/tools/vulkaninfo/LICENSE-SDK.txt": "03b9dd9957f288bc26ef39d188672d5a761f2f35c972d959b65c0f32cd4d576f",
+    ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Headers-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Headers-MIT.txt": "1c6cb5b36608f2c46aa885a0ddd40fd30316402879e4a0f3c996d167d2a17cea",
+    ".local/whisper-cpp/tools/vulkaninfo/LICENSE-Vulkan-Tools.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    ".local/whisper-cpp/tools/vulkaninfo/vulkaninfoSDK.exe": "16e4289c44a2095a6361f68bd0189c116f7fb5cd7152193fea2abdc517fc7b27",
+    ".local/ffmpeg/bin/avcodec-63.dll": "c9b0ac7788b29b724ce085807e7b07e9aafade6b4d8f4c6a61c0b70636027e60",
+    ".local/ffmpeg/bin/avfilter-12.dll": "790894530e0a5a0cb61e049905c045a337bebe82762f2c47087247a03dcf3862",
+    ".local/ffmpeg/bin/avformat-63.dll": "ab3047f422025ef6bc3d03cea760956624a54e5f592a239d4b498dd8a13ceaaa",
+    ".local/ffmpeg/bin/avutil-61.dll": "4553c754c572e8d9ed71ad955d257a8f473f2fa6fcde0480be613ba5ad0f8d8f",
+    ".local/ffmpeg/bin/ffmpeg.exe": "720812cf03607896f711fb703c5a3ed1cf0e9927e713cc487a1721e85070555e",
+    ".local/ffmpeg/bin/ffprobe.exe": "7c07c30aad9752ca5e8ba7de605e9eca3fbc568008b659028514cb2fe36a2213",
+    ".local/ffmpeg/bin/libwinpthread-1.dll": "8bae70b50fdaa09be4e31d45b7ed1fb4717d0e11f5c4343cbab90617fcb9b67e",
+    ".local/ffmpeg/bin/swresample-7.dll": "53a3e42b1a71f2aa813c75e64a5f85c6df944ce5b26fdfa4849591172e10d2b8",
+    ".local/ffmpeg/bin/swscale-10.dll": "5ea84164ed3f73314443a9e42fe50fc02226ac90a8f931e9850fdd017fccf759",
+    ".local/ffmpeg/LICENSE.txt": "37828f96b745455c387a19946bc005b5e0b7c4cef782bbd67e9de5130d7d0bdc",
+    ".local/ffmpeg/LICENSE-winpthreads.txt": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+    ".local/translation/bin/jontranslate.exe": "a836df7a021bc626a7b88491519e0ebcbd9a5aba511d636d28898d9b1106384b",
+    ".local/translation/bin/LICENSE-cpu_features.txt": "34c5d6cb04305b64768e69d19aa2aff4247734c40689d7c55f6eec9f07939ec0",
+    ".local/translation/bin/LICENSE-CTranslate2.txt": "9c508db56103485f3f4985cd7793acd19e40692008e30af5d5b3426a11ad55ef",
+    ".local/translation/bin/LICENSE-M2M100.txt": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+    ".local/translation/bin/LICENSE-ruy.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    ".local/translation/bin/LICENSE-SentencePiece.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+  }
+}

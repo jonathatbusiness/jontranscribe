@@ -1,0 +1,44 @@
+{
+ "name": "jontranscribe",
+ "description": "Local audio and video transcription with optional translation.",
+ "private": true,
+ "version": "1.0.0-beta.1",
+ "type": "module",
+ "scripts": {
+ "dev": "vite",
+ "build:app": "tsc --noEmit \u0026\u0026 tsc --project tsconfig.node.json --noEmit \u0026\u0026 vite build",
+ "prepare:third-party": "node scripts/prepare-third-party.mjs",
+ "check:package": "node scripts/check-package-resources.mjs",
+ "package:third-party": "node scripts/package-third-party.mjs",
+ "package:checksums": "node scripts/package-checksums.mjs",
+ "package:test": "node scripts/check-package-resources.mjs --technical-only \u0026\u0026 npm run build:app \u0026\u0026 electron-builder --win nsis --x64 --publish never --config.directories.output=release-test --config.win.artifactName=JonTranscribe-${version}-Windows-x64-TEST-Setup.${ext} --config.extraMetadata.buildType=TEST",
+ "package:win": "npm run check:package \u0026\u0026 npm run build:app \u0026\u0026 electron-builder --win nsis --x64 --publish never \u0026\u0026 npm run package:third-party \u0026\u0026 npm run package:checksums \u0026\u0026 node scripts/verify-release.mjs",
+ "build": "npm run build:app",
+ "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+ "preview": "vite preview"
+ },
+ "dependencies": {
+ "electron-store": "^12.0.0",
+ "lucide-react": "^1.89.0",
+ "react": "^18.2.0",
+ "react-dom": "^18.2.0",
+ "zustand": "^5.1.0"
+ },
+ "devDependencies": {
+ "@types/react": "^18.2.64",
+ "@types/react-dom": "^18.2.21",
+ "@typescript-eslint/eslint-plugin": "^7.1.1",
+ "@typescript-eslint/parser": "^7.1.1",
+ "@vitejs/plugin-react": "^4.2.1",
+ "electron": "^30.0.1",
+ "electron-builder": "^24.13.3",
+ "eslint": "^8.57.0",
+ "eslint-plugin-react-hooks": "^4.6.0",
+ "eslint-plugin-react-refresh": "^0.4.5",
+ "typescript": "^5.2.2",
+ "vite": "^5.1.6",
+ "vite-plugin-electron": "^0.28.6",
+ "vite-plugin-electron-renderer": "^0.14.5"
+ },
+ "main": "dist-electron/main.js"
+}
