@@ -69,3 +69,21 @@ These are individual test results, not a performance guarantee. Results will dif
 ## Third-party licenses
 
 JonTranscribe uses third-party components and models with their own licenses and notices. The distributed notice file is [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); release packages also provide the applicable license texts and third-party source materials. This project does not declare a license for JonTranscribe's own code.
+
+## Business analysis behind it
+
+Manual transcription is slow, repetitive work, and cloud transcription services are not always an option for sensitive recordings. JonTranscribe redesigns that workflow as a local process: audio and video are transcribed and translated on the user's own machine, in several languages, without sending the content to an external service.
+
+The business analysis work behind the product includes:
+
+- **Process improvement** — replacing manual listening-and-typing with an automated, repeatable transcription and translation workflow, including subtitle export.
+- **Requirements analysis** — balancing accuracy, speed, hardware constraints and privacy: offline processing, selectable Whisper models and GPU or CPU backends are requirements-led choices, documented with their limitations above.
+- **Internationalisation** — multilingual transcription, translation and interface languages (Portuguese, English, Spanish and French) designed for cross-border work.
+- **Honest constraints** — supported platform, hardware dependencies and benchmark conditions are stated explicitly, so users can judge fitness for their own process.
+
+## Author
+
+Jonatha L Teixeira — Business Analyst working in digital transformation, organisational change management and process improvement.
+
+- Portfolio: https://jonatha-teixeira-portfolio.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/jonatha-l-teixeira-jlt/
