@@ -15,7 +15,8 @@ Para instruções passo a passo, consulte o [Manual do Usuário](docs/USER_GUIDE
 - Gere legendas segmentadas automaticamente usando os tempos da transcrição.
 - Exporte em TXT, SRT, VTT ou JSON. TSV está disponível no motor experimental Whisper Python.
 - Baixe, verifique, repare ou remova modelos e escolha onde armazená-los no gerenciador de modelos.
-- Consulte trabalhos concluídos no histórico e configure idioma, modelo, dispositivo, pasta de saída e formatos padrão.
+- Consulte trabalhos concluídos no histórico e configure idiomas de processamento, modelo, dispositivo, pasta de saída e formatos padrão.
+- A interface usa inglês por padrão e também oferece Português (Brasil), Español e Français. O seletor fica na barra lateral, abaixo de AI Models; a alteração é imediata e persistente. O idioma da interface é independente dos idiomas de processamento.
 
 ## Processamento offline
 

@@ -1,10 +1,11 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { normalizeLanguageSearch } from '../shared/languages'
+import { useI18n } from './i18n'
 
 export interface SelectOption { value: string; label: string; disabled?: boolean }
 
-export function SearchableSelect({ value, options, disabled, onChange, ariaLabel, searchable = true, placeholder = 'Pesquisar idioma' }: {
+export function SearchableSelect({ value, options, disabled, onChange, ariaLabel, searchable = true, placeholder }: {
   value: string
   options: SelectOption[]
   disabled?: boolean
@@ -13,6 +14,7 @@ export function SearchableSelect({ value, options, disabled, onChange, ariaLabel
   searchable?: boolean
   placeholder?: string
 }) {
+  const { t } = useI18n()
   const listId = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -74,10 +76,10 @@ export function SearchableSelect({ value, options, disabled, onChange, ariaLabel
     else if (!open && (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); show(); if (searchable) requestAnimationFrame(() => inputRef.current?.focus()) }
   }
   return <div className="searchable-select" ref={rootRef}>
-    {open && searchable ? <input ref={inputRef} role="combobox" aria-label={ariaLabel} aria-autocomplete="list" aria-expanded="true" aria-controls={listId} aria-activedescendant={filtered[active] ? `${listId}-${active}` : undefined} disabled={disabled} autoFocus value={query} placeholder={placeholder} onChange={event => { setQuery(event.target.value); setActive(0) }} onKeyDown={onKeyDown} onBlur={event => { if (!rootRef.current?.contains(event.relatedTarget as Node)) close() }} /> : <button type="button" className="searchable-trigger" role="combobox" aria-label={ariaLabel} aria-expanded={open} aria-controls={listId} aria-activedescendant={open && options[active] ? `${listId}-${active}` : undefined} disabled={disabled} onClick={() => open ? close() : (show(), searchable && requestAnimationFrame(() => inputRef.current?.focus()))} onKeyDown={onTriggerKeyDown}>{selected?.label || ''}</button>}
+    {open && searchable ? <input ref={inputRef} role="combobox" aria-label={ariaLabel} aria-autocomplete="list" aria-expanded="true" aria-controls={listId} aria-activedescendant={filtered[active] ? `${listId}-${active}` : undefined} disabled={disabled} autoFocus value={query} placeholder={placeholder ?? t('select.searchLanguage')} onChange={event => { setQuery(event.target.value); setActive(0) }} onKeyDown={onKeyDown} onBlur={event => { if (!rootRef.current?.contains(event.relatedTarget as Node)) close() }} /> : <button type="button" className="searchable-trigger" role="combobox" aria-label={ariaLabel} aria-expanded={open} aria-controls={listId} aria-activedescendant={open && options[active] ? `${listId}-${active}` : undefined} disabled={disabled} onClick={() => open ? close() : (show(), searchable && requestAnimationFrame(() => inputRef.current?.focus()))} onKeyDown={onTriggerKeyDown}>{selected?.label || ''}</button>}
     <ChevronDown className="searchable-chevron" size={16} aria-hidden="true" />
     {open && <div className={`searchable-options ${placement}`} id={listId} role="listbox" aria-label={ariaLabel}>
-      {filtered.length ? filtered.map((option, index) => <button key={option.value} id={`${listId}-${index}`} type="button" role="option" aria-selected={option.value === value} aria-disabled={option.disabled || undefined} disabled={option.disabled} className={index === active ? 'active' : ''} onMouseEnter={() => { if (!option.disabled) setActive(index) }} onMouseDown={event => event.preventDefault()} onClick={event => { event.preventDefault(); event.stopPropagation(); choose(option) }}>{option.label}</button>) : <span className="searchable-empty">Nenhum idioma encontrado</span>}
+      {filtered.length ? filtered.map((option, index) => <button key={option.value} id={`${listId}-${index}`} type="button" role="option" aria-selected={option.value === value} aria-disabled={option.disabled || undefined} disabled={option.disabled} className={index === active ? 'active' : ''} onMouseEnter={() => { if (!option.disabled) setActive(index) }} onMouseDown={event => event.preventDefault()} onClick={event => { event.preventDefault(); event.stopPropagation(); choose(option) }}>{option.label}</button>) : <span className="searchable-empty">{t('select.noResults')}</span>}
     </div>}
   </div>
 }

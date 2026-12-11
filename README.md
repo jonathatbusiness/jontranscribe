@@ -15,7 +15,8 @@ For step-by-step instructions, see the [User Guide](docs/USER_GUIDE.md).
 - Automatically segment subtitle output using transcription timestamps.
 - Export TXT, SRT, VTT, or JSON. TSV is available with the experimental Python Whisper engine.
 - Download, verify, repair, remove, and choose storage for models from the model manager.
-- Review completed jobs in history and configure default languages, model, device, output folder, and formats.
+- Review completed jobs in history and configure processing languages, model, device, output folder, and formats.
+- The interface defaults to English and also supports Português (Brasil), Español, and Français. Use the selector in the sidebar below AI Models; changes apply immediately and persist. The interface language is independent of processing languages.
 
 ## Offline processing
 

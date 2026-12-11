@@ -101,6 +101,8 @@ For subtitles, choose SRT or VTT. Choose TXT for simple reading, or JSON when re
 
 ## 9. Settings
 
+The interface defaults to English and supports English, Português (Brasil), Español, and Français. Change it with the selector in the sidebar below **AI Models**. The change takes effect immediately and persists. Interface language and processing languages are independent.
+
 1. Select **Settings** at the bottom of the sidebar.
 2. In **Model storage**, review the current folder, used space, available space, and installed model count. Select **Change folder**, then choose **Transfer models** or **Use without transferring**. Select **Open folder** to view the current location.
 3. In **Preferences**, set **Default language**, **Default task**, **Default target language**, and **Preferred device**. Select the **Default model** and **Default formats** for each available processing backend. Set **Default output folder** with **Choose**.

@@ -8,7 +8,12 @@ export interface TranscriptionConfig { sourcePath: string; backendId: BackendId;
 export interface TranscriptionEvent { jobId: string; status: JobStatus; backendId?: BackendId; message?: string; detail?: string; percentage?: number; nativePercentage?: boolean; indeterminate?: boolean; elapsedSeconds?: number; effectiveElapsedSeconds?: number; processedSeconds?: number; estimatedRemainingSeconds?: number; speed?: number; translatedUnits?: number; totalUnits?: number; model?: string; device?: string; transcriptionDevice?: string; sourceLanguage?: string; targetLanguage?: string; translationModel?: string; files?: string[] }
 export interface TranscriptionStartResult { jobId: string; accepted: boolean }
 export interface ModelInfo { id: string; status: 'available' | 'not-downloaded' | 'unverified' | 'error'; sizeBytes?: number; message?: string }
-export interface UserPreferences { schemaVersion: number; language: string; targetLanguage: string; task: 'transcribe' | 'translate'; deviceId: string; modelsByBackend: Partial<Record<BackendId,string>>; formatsByBackend: Partial<Record<BackendId,string[]>>; outputDirectory: string; modelsDirectory: string; experimentalPython: boolean }
+export type InterfaceLanguage = 'en' | 'pt-BR' | 'es' | 'fr'
+export const INTERFACE_LANGUAGES = ['en', 'pt-BR', 'es', 'fr'] as const
+export function isInterfaceLanguage(value: unknown): value is InterfaceLanguage {
+  return typeof value === 'string' && INTERFACE_LANGUAGES.some(language => language === value)
+}
+export interface UserPreferences { schemaVersion: number; interfaceLanguage: InterfaceLanguage; language: string; targetLanguage: string; task: 'transcribe' | 'translate'; deviceId: string; modelsByBackend: Partial<Record<BackendId,string>>; formatsByBackend: Partial<Record<BackendId,string[]>>; outputDirectory: string; modelsDirectory: string; experimentalPython: boolean }
 export interface ModelStorageInfo { directory: string; availableBytes: number; usedBytes: number; installedCount: number; models: string[]; destinationModels: string[] }
 export interface ModelStorageProgress { copiedBytes: number; totalBytes: number; phase: 'copying' | 'verifying' }
 export interface HistoryEntry { id: string; sourceName: string; completedAt: string; mediaDurationSeconds?: number; elapsedSeconds?: number; backendId: BackendId; deviceName?: string; model: string; language: string; targetLanguage?: string; translationModel?: string; task: 'transcribe' | 'translate'; files: string[] }

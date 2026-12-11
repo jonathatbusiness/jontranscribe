@@ -101,6 +101,8 @@ Para legendas, escolha SRT ou VTT. Escolha TXT para leitura simples ou JSON quan
 
 ## 9. Configurações
 
+A interface usa inglês por padrão e oferece English, Português (Brasil), Español e Français. Altere o idioma pelo seletor na barra lateral, abaixo de **AI Models**. A mudança é imediata e persistente. O idioma da interface é independente dos idiomas de processamento.
+
 1. Selecione **Configurações** na parte inferior da barra lateral.
 2. Em **Armazenamento dos modelos**, confira a pasta atual, o espaço ocupado, o espaço livre e a quantidade de modelos instalados. Selecione **Alterar pasta** e escolha **Transferir modelos** ou **Usar sem transferir**. Selecione **Abrir pasta** para acessar o local atual.
 3. Em **Preferências**, defina **Idioma padrão**, **Tarefa padrão**, **Idioma de destino padrão** e **Dispositivo preferencial**. Escolha **Modelo padrão** e **Formatos padrão** para cada motor disponível. Defina **Pasta padrão de saída** com **Escolher**.
